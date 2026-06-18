@@ -182,13 +182,13 @@ func createTestMatches() []Match {
 			// match 2: high severity, low risk, low EPSS, has KEV
 			Vulnerability: Vulnerability{
 				VulnerabilityMetadata: VulnerabilityMetadata{
-					ID:       "CVE-2023-3333",
+					ID:       "CVE-2023-33333",
 					Severity: "high",
 					EPSS: []EPSS{
 						{Percentile: 0.30},
 					},
 					KnownExploited: []KnownExploited{
-						{CVE: "CVE-2023-3333", KnownRansomwareCampaignUse: "No"},
+						{CVE: "CVE-2023-33333", KnownRansomwareCampaignUse: "No"},
 					}, // has KEV
 				},
 				Risk: 25.0,
@@ -256,7 +256,7 @@ func TestAllSortStrategies(t *testing.T) {
 		},
 		{
 			strategy: SortByVulnerability,
-			expected: []int{0, 1, 2, 3, 4}, // sorted by vulnerability ID
+			expected: []int{0, 1, 3, 4, 2}, // sorted by vulnerability ID
 		},
 		{
 			strategy: SortBySeverity,
@@ -475,9 +475,9 @@ func TestSortWithStrategy(t *testing.T) {
 	expected := []Match{
 		matches[0], // CVE-2023-1111
 		matches[1], // CVE-2023-2222
-		matches[2], // CVE-2023-3333
 		matches[3], // CVE-2023-4444
 		matches[4], // CVE-2023-5555
+		matches[2], // CVE-2023-33333
 	}
 
 	testMatches := deepCopyMatches(matches)

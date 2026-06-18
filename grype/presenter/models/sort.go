@@ -2,6 +2,7 @@ package models
 
 import (
 	"sort"
+	"strconv"
 	"strings"
 
 	"github.com/anchore/grype/internal/log"
@@ -149,17 +150,30 @@ func sortWithStrategy(matches []Match, strategy sortStrategyImpl) {
 }
 
 func compareByVulnerabilityID(a, b Match) int {
-	aID := a.Vulnerability.ID
-	bID := b.Vulnerability.ID
+	aParts := strings.Split(a.Vulnerability.ID, "-")
+	bParts := strings.Split(b.Vulnerability.ID, "-")
 
-	switch {
-	case aID < bID:
-		return -1
-	case aID > bID:
-		return 1
-	default:
-		return 0
+	for i := 0; i < min(len(aParts), len(bParts)); i++ {
+		aNum, aErr := strconv.ParseUint(aParts[i], 10, 64)
+		bNum, bErr := strconv.ParseUint(bParts[i], 10, 64)
+		if aErr == nil && bErr == nil {
+			diff := aNum - bNum
+			if diff == 0 {
+				continue
+			}
+
+			return int(diff)
+		}
+
+		cmp := strings.Compare(aParts[i], bParts[i])
+		if cmp == 0 {
+			continue
+		}
+
+		return cmp
 	}
+
+	return 0
 }
 
 func compareBySeverity(a, b Match) int {
