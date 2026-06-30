@@ -153,6 +153,10 @@ func compareByVulnerabilityID(a, b Match) int {
 	aParts := strings.Split(a.Vulnerability.ID, "-")
 	bParts := strings.Split(b.Vulnerability.ID, "-")
 
+	if len(aParts) != len(bParts) {
+		return strings.Compare(a.Vulnerability.ID, b.Vulnerability.ID)
+	}
+
 	for i := 0; i < min(len(aParts), len(bParts)); i++ {
 		aNum, aErr := strconv.ParseUint(aParts[i], 10, 64)
 		bNum, bErr := strconv.ParseUint(bParts[i], 10, 64)
